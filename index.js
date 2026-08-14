@@ -10,7 +10,7 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
-  // TODO
+  return array[0];
 }
 
 /**
@@ -25,7 +25,7 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
-  // TODO
+  return array [array.length -1];
 }
 
 /**
@@ -42,7 +42,9 @@ export function getLast(array) {
  * getFirstLast([42]); // [42]
  */
 export function getFirstLast(array) {
-  // TODO
+  if (array.length === 0) return [];
+  if (array.length === 1) return [array[0]];
+  return [array[0], array[array.length-1]]; 
 }
 
 /**
@@ -59,7 +61,8 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
-  // TODO
+  if (str1.length === 0 || str2.length === 0) return false;
+  return str1 [0] === str2[0];
 }
 
 /**
@@ -74,7 +77,7 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
-  // TODO
+ return numbers.map((n) => n*5);
 }
 
 /**
@@ -95,7 +98,13 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
-  // TODO
+  return words.map((word) => {
+    if (word.endsWith("s")) {
+    return word + "es";
+    }else{
+    return word + "s";
+    }
+  });
 }
 
 /**
@@ -112,7 +121,7 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
-  // TODO
+  return attendance.filter((present) => present).length;
 }
 
 /**
@@ -128,7 +137,14 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
-  // TODO
+  if (sentence.length === 0) return null;
+  return sentence.reduce((longest, word) => {
+    if (word.length > longest.length) {
+      return word;
+    }else{
+      return longest;
+    }
+    });
 }
 
 /**
@@ -145,7 +161,7 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
-  // TODO
+  return playlist.indexOf(song);
 }
 
 /**
@@ -162,5 +178,9 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
-  // TODO
+  for (let row = 0; row < map.length; row++) {
+    const col = map[row].indexOf("spy");
+    if (col !== -1) return [row,col];
+  }
+  return null;
 }
